@@ -132,7 +132,7 @@
 
   function header(){
     return '<header class="hdr"><div class="wrap">'+
-      '<a class="brand" href="#/"><span class="dot"></span>'+esc(C.name)+'</a>'+
+      '<a class="brand" href="#/" aria-label="'+esc(C.name)+'"><span class="brand-logo">'+(C.logo||esc(C.name))+'</span></a>'+
       '<nav class="nav">'+
         (C.nav||[]).map(function(n){return '<a href="'+n.href+'">'+esc(n.label)+'</a>'}).join('')+
         '<a class="cta" href="#/c/all">اتسوق دلوقتي</a>'+
