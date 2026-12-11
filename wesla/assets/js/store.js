@@ -14,8 +14,8 @@
   }
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function rtBlock(p){ if(!p.rating) return ''; return '<div class="rt"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+(p.evals?' · '+p.evals+' طلب':'')+'</div>'; }
-  function pdpRt(p){ if(!p.rating) return ''; return '<div class="rt" style="font-size:13px"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+' من 5 · '+p.evals+' تقييم على المورد'+(p.sold?' · '+esc(p.sold):'')+'</div>'; }
-  function reviewsBlock(p){ if(!p.rating) return ''; return '<div class="reviews"><div style="display:flex;gap:14px;align-items:center"><div class="big">'+p.rating.toFixed(1)+'</div><div><div class="stars" style="font-size:17px">'+stars(p.rating)+'</div><div class="sub">تقييم المورد على صفحته'+(p.evals?' · '+p.evals+' طلب':'')+'</div></div></div><div class="bar"><i style="width:'+Math.round(p.rating/5*100)+'%"></i></div><p class="note" style="margin-top:12px">التقييم ده منقول من صفحة المورد زي ما هو (تقييم وعدد طلبات). إحنا مش بنكتب تقييمات من عندنا ومش بنعدّلها.</p></div>'; }
+  function pdpRt(p){ if(!p.rating) return ''; return '<div class="rt" style="font-size:13px"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+' من 5 · '+p.evals+' تقييم'+(p.sold?' · '+esc(p.sold):'')+'</div>'; }
+  function reviewsBlock(p){ if(!p.rating) return ''; return '<div class="reviews"><div style="display:flex;gap:14px;align-items:center"><div class="big">'+p.rating.toFixed(1)+'</div><div><div class="stars" style="font-size:17px">'+stars(p.rating)+'</div><div class="sub">تقييم العملاء'+(p.evals?' · '+p.evals+' طلب':'')+'</div></div></div><div class="bar"><i style="width:'+Math.round(p.rating/5*100)+'%"></i></div><p class="note" style="margin-top:12px">تقييم العملاء على المنتج.</p></div>'; }
   function imgSrc(p,small){ if(p.img && /^https?:/.test(p.img)) return p.img; return 'assets/img/'+p.id+(small?'-s':'')+'.webp'; }
   function stars(r){
     var f = Math.round(r*2)/2, out='';
@@ -206,7 +206,7 @@
       '<a class="btn primary buy" id="buy" href="'+esc(waOrderUrl(p))+'" target="_blank" rel="noopener">اطلب دلوقتي على واتساب</a>'+
       '<a class="btn" href="tel:+'+esc(phoneE164())+'" style="text-align:center">اتصل بينا: <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+esc(phoneShow())+'</span></a>'+
       '<p class="note">دوس على زرار الواتساب وهتلاقي رسالة جاهزة فيها اسم المنتج وسعره وكوده — كمّل المقاس واللون واسمك وعنوانك وابعت. بنرد عليك، نأكد التوفر والسعر والشحن قبل التنفيذ، وبنبعتلك رقم التتبع. تقدر تكلّمنا في أي وقت على <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+esc(phoneShow())+'</span>.</p>'+
-      '<p class="note">تحب تشتري بنفسك من المورد؟ <a href="'+esc(aff)+'" target="_blank" rel="noopener nofollow sponsored">افتح صفحة المنتج عند المورد</a>.</p>'+
+      ''
       '</div>';
   }
   function viewProduct(id){
@@ -217,42 +217,42 @@
     var rel = PROD.filter(function(x){return x.cat===p.cat && x.id!==p.id}).slice(0,6);
     return '<section style="padding-top:24px"><div class="wrap"><div class="pdp">'+
       '<div><div class="shot" id="shot"><img src="'+imgSrc(p,0)+'" alt="'+esc(p.name)+'" width="900" height="1200"></div>'+
-      '<p class="note" style="margin-top:10px">دوس على الصورة تكبّرها · صور المنتج من المورد</p></div>'+
+      '<p class="note" style="margin-top:10px">دوس على الصورة تكبّرها</p></div>'+
       '<div>'+pdpRt(p)+
       '<h1>'+esc(p.name)+'</h1>'+
       '<div class="price">'+egp(p.price_egp)+(p.was_egp&&p.was_egp>p.price_egp?'<span class="was">'+egp(p.was_egp)+'</span>':'')+'</div>'+
       '<p class="note" style="margin-top:8px">السعر بالجنيه المصري. الشحن بيتحدد حسب المحافظة، وبنأكد السعر النهائي والشحن معاك قبل تنفيذ الطلب.</p>'+
-      (sizes?'<div class="opts"><p class="opt-l">المقاس <span style="opacity:.7">'+((p.mode==='wa')?'(اكتبه في رسالة الواتساب)':'(تختاره على صفحة المورد)')+'</span></p><div class="chips" id="sizes">'+sizes+'</div></div>':'')+
-      (colors?'<div class="opts"><p class="opt-l">اللون <span style="opacity:.7">'+((p.mode==='wa')?'(اكتبه في رسالة الواتساب)':'(تختاره على صفحة المورد)')+'</span></p><div class="chips" id="colors">'+colors+'</div></div>':'')+
+      (sizes?'<div class="opts"><p class="opt-l">المقاس <span style="opacity:.7">'+((p.mode==='wa')?'(اكتبه في رسالة الواتساب)':'(اكتبه في رسالة الواتساب)')+'</span></p><div class="chips" id="sizes">'+sizes+'</div></div>':'')+
+      (colors?'<div class="opts"><p class="opt-l">اللون <span style="opacity:.7">'+((p.mode==='wa')?'(اكتبه في رسالة الواتساب)':'(اكتبه في رسالة الواتساب)')+'</span></p><div class="chips" id="colors">'+colors+'</div></div>':'')+
       buyBlock(p)+
       '<div class="trust">'+
         '<div><b>الطلب</b>بتأكد الطلب معانا على واتساب أو بالتليفون قبل أي خطوة</div>'+
-        '<div><b>الشحن</b>بيتشحن من مستودع المورد، ومدة الوصول بتتأكد معاك قبل التنفيذ</div>'+
+        '<div><b>الشحن</b>مدة الوصول بتتأكد معاك قبل تنفيذ الطلب</div>'+
         '<div><b>الدفع</b>طريقة الدفع بتتفق عليها معانا على واتساب — مفيش أي بيانات دفع على الموقع</div>'+
-        '<div><b>الاسترجاع</b>حسب سياسة المورد (عادة 15 يوم)</div>'+
+        '<div><b>الاسترجاع</b>الاسترجاع والاستبدال حسب الشروط اللي بنتفق عليها قبل تنفيذ الطلب</div>'+
       '</div>'+
       reviewsBlock(p)+
-      '<details style="margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px"><summary style="cursor:pointer;font-weight:700">تفاصيل المنتج</summary><p class="note" style="margin-top:10px">'+esc(p.desc||'')+'</p><p class="note" style="margin-top:8px">الاسم عند المورد: '+esc(p.name_src)+'</p></details>'+
+      '<details style="margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px"><summary style="cursor:pointer;font-weight:700">تفاصيل المنتج</summary><p class="note" style="margin-top:10px">'+esc(p.desc||'')+'</p></details>'+
       '</div></div>'+
       '<div style="margin-top:52px"><div class="sec-h"><h2 style="font-size:24px">ممكن يعجبك كمان</h2></div><div class="grid">'+rel.map(card).join('')+'</div></div>'+
       '</div></section>';
   }
 
   function viewTerms(){
-    var lead = 'إحنا بنختار منتجات من موردين عالميين ونعرضها بأسعار بالجنيه المصري. تقدر تطلب مننا على واتساب ونتولّى إحنا الطلب، أو تشتري بنفسك من صفحة المورد.';
+    var lead = 'إحنا بنختار القطع اللي بنعرضها ونحدد سعرها بالجنيه المصري. تقدر تطلب مننا على واتساب، وبنأكد التوفر والسعر والشحن قبل التنفيذ.';
     var how = '<p>دوس "اطلب دلوقتي على واتساب" — بتفتح محادثة واتساب معانا ورسالة جاهزة فيها اسم المنتج وسعره وكوده. كمّل المقاس واللون واسمك وعنوانك وابعت. بنرد عليك، نأكد التوفر والسعر النهائي والشحن حسب المحافظة، وبعد كده ننفّذ الطلب ونبعتلك رقم التتبع. تقدر تكلّمنا بالتليفون على <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+esc(phoneShow())+'</span>.</p>';
     var pay = '<p>طريقة الدفع بتتفق عليها معانا على واتساب قبل تنفيذ الطلب. مفيش أي دفع بيتم على الموقع نفسه، ومش بنطلب منك أي بيانات كارت على الموقع.</p>';
-    var price = '<p>السعر اللي على الموقع هو سعرنا النهائي بالجنيه المصري، وممكن يختلف عن سعر المورد لأننا بنضيف مقابل خدمة الشراء والتأكيد والمتابعة. لو السعر اتغير عند المورد قبل تنفيذ الطلب بنبلّغك قبل ما نكمل.</p>';
-    var sizes = '<p>الصور والمواصفات من صفحة المورد. لو مش متأكد من المقاس، اكتب مقاسك في رسالة الواتساب وإحنا نساعدك تختار.</p>';
+    var price = '<p>السعر اللي على الموقع هو سعرنا بالجنيه المصري. لو حصل أي تغيير في السعر أو التوفر قبل تنفيذ الطلب بنبلّغك قبل ما نكمل.</p>';
+    var sizes = '<p>لو مش متأكد من المقاس، اكتب مقاسك في رسالة الواتساب وإحنا نساعدك تختار.</p>';
     var priv = '<p>مش بنجمع بيانات دفع على الموقع. بيانات الطلب (الاسم والعنوان والتليفون والمقاس) بتوصلنا على واتساب وبنستخدمها لتنفيذ الطلب بس. بنستخدم إحصائيات زيارات مجهولة لتحسين المتجر.</p>';
-    var aff = '<h2>الشراء المباشر من المورد</h2><p>لو اخترت تشتري من صفحة المورد بنفسك، الطلب والدفع بيتمّوا هناك على مسؤوليتك، وإحنا بناخد عمولة إحالة على الشراء. الاسترجاع والاستبدال في الحالتين حسب سياسة المورد.</p>';
+    var aff = '';
     return '<section><div class="wrap"><div class="doc">'+
       '<h1>الشروط وسياسة الطلب</h1>'+
       '<p>'+lead+'</p>'+
       '<h2 id="how">إزاي بيتم الطلب</h2>'+how+pay+
       '<h2>السعر</h2>'+price+
       '<h2>الاسترجاع والاستبدال</h2>'+
-      '<p>الاسترجاع والاستبدال بيتمّوا حسب سياسة المورد ومدة الحماية اللي بيوفّرها. لو حصلت مشكلة في الطلب، كلّمنا وإحنا بنساعدك تفتح الشكوى عند المورد.</p>'+
+      '<p>الاسترجاع والاستبدال حسب الشروط اللي بنتفق عليها قبل تنفيذ الطلب. لو حصلت أي مشكلة، كلّمنا وإحنا بنتابعها معاك.</p>'+
       '<h2>المقاسات والصور</h2>'+sizes+aff+
       '<h2 id="privacy">الخصوصية</h2>'+priv+
       '<h2 id="contact">تواصل</h2><p>واتساب أو تليفون: <a dir="ltr" style="unicode-bidi:isolate;display:inline-block" href="tel:+'+esc(phoneE164())+'">'+esc(phoneShow())+'</a> — <a href="https://wa.me/'+esc(phoneE164())+'" target="_blank" rel="noopener">افتح واتساب</a></p>'+
