@@ -133,3 +133,26 @@ footer a:hover{color:var(--fg)}
   .card,.hero-card,.showcase .sh{transform:none!important;opacity:1!important}
   .hero-bg{transform:none!important}
 }
+
+/* ---- identity + interaction layer ---- */
+.brand{display:inline-flex;align-items:center;gap:8px}
+.brand-logo{display:block;height:42px;line-height:0}
+.brand-logo svg{display:block;height:42px;width:auto;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.brand:hover .brand-logo svg{transform:translateY(-2px) scale(1.05)}
+.brand:active .brand-logo svg{transform:scale(.97)}
+.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+@media(max-width:560px){.brand-logo,.brand-logo svg{height:30px}}
+.card{transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px rgba(0,0,0,.55)}
+.card:active{transform:translateY(-2px) scale(.995)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.btn,.chip,.hero-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:translateY(0)}
+.hero-card:hover{transform:translateY(-8px) scale(1.02)!important;box-shadow:0 30px 50px -30px rgba(0,0,0,.55)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){.card,.btn,.chip,.hero-card,.brand-logo svg{transition:none!important}}

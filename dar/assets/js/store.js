@@ -118,11 +118,21 @@
   }
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
+  try{var _ol=document.createElement('div');}catch(e){}
 
   /* ---------- views ---------- */
+
+  function loadLogos(){
+    var nodes=document.querySelectorAll('.brand-logo[data-logo]');
+    for(var i=0;i<nodes.length;i++){(function(n){
+      if(n.dataset.done) return; n.dataset.done='1';
+      fetch(n.dataset.logo).then(function(r){return r.text()}).then(function(t){ n.innerHTML=t; }).catch(function(){});
+    })(nodes[i]);}
+  }
+
   function header(){
     return '<header class="hdr"><div class="wrap">'+
-      '<a class="brand" href="#/"><span class="dot"></span>'+esc(C.name)+'</a>'+
+      '<a class="brand" href="#/" aria-label="'+esc(C.name)+'"><span class="brand-logo" data-logo="assets/img/logo.svg"></span></a>'+
       '<nav class="nav">'+
         (C.nav||[]).map(function(n){return '<a href="'+n.href+'">'+esc(n.label)+'</a>'}).join('')+
         '<a class="cta" href="#/c/all">اتسوق دلوقتي</a>'+
@@ -278,6 +288,7 @@
       var md0 = $('meta[name="description"]');
       if(md0) md0.setAttribute('content', C.name + ' — ' + C.tagline + '. ' + (C.blurb||''));
     }
+    loadLogos();
     window.scrollTo(0,0);
     observeCards(app);
     var shot = $('#shot');
