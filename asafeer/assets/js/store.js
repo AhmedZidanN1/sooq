@@ -143,7 +143,7 @@
     var eager = CARDN <= 6;
     var off = p.was_egp && p.was_egp > p.price_egp ? '<s>'+egp(p.was_egp)+'</s>' : '';
     var badge = p.discount>=30 ? '<span class="badge">-'+p.discount+'%</span>' : '';
-    return '<a class="card" href="#/p/'+p.id+'">'+badge+
+    return '<a class="card" href="p/'+p.id+'.html">'+badge+
       '<div class="ph"><img src="'+imgSrc(p,1)+'" alt="'+esc(p.name)+'" loading="'+((CARDN<=6)?'eager':'lazy')+'" decoding="async" width="450" height="600" onerror="this.parentNode.classList.add(\'noimg\')"></div>'+
       '<div class="meta"><h3 class="nm">'+esc(p.name)+'</h3>'+
       '<div class="pr"><b>'+egp(p.price_egp)+'</b>'+off+'</div>'+
