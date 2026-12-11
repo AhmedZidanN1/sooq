@@ -22,7 +22,7 @@ button{font-family:inherit}
 .hdr .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.2px}
 .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
-.nav{display:flex;gap:18px;margin-inline-start:auto;font-size:15px;color:var(--muted)}
+.nav{display:flex;gap:18px;margin-inline-start:auto;font-size:15px;font-weight:500;color:var(--muted)}
 .nav a:hover{color:var(--fg)}
 .nav .cta{color:var(--bg);background:var(--accent);padding:8px 14px;border-radius:999px;font-weight:700}
 @media(max-width:720px){.nav a:not(.cta){display:none}.nav{gap:8px}.brand{font-size:18px}}
